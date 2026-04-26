@@ -1,0 +1,91 @@
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+/* сцена */
+.scene {
+  text-align: center;
+  perspective: 1000px;
+}
+
+/* конверт 3D */
+.envelope {
+  width: 220px;
+  height: 150px;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: 1s;
+}
+
+.front, .back, .flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.front {
+  background: #ff4d6d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 18px;
+  z-index: 2;
+}
+
+.back {
+  background: #ff758f;
+  transform: rotateY(180deg);
+}
+
+.flap {
+  background: #ff8fa3;
+  transform-origin: top;
+  height: 50%;
+  top: 0;
+}
+
+/* письмо */
+.letter {
+  display: none;
+  margin-top: 20px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from {transform: scale(0.5); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+/* сердечки */
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: float 4s linear forwards;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-600px);
+    opacity: 0;
+  }
+}
